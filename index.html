@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="espresso">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorldBuilding — 3D Digital Services Studio</title>
+  <meta name="description" content="WorldBuilding crafts immersive digital experiences: App Development, Web Development, Digital Marketing, SCO, E-Commerce, Static Websites, HTML Solutions, and Software Development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-link" aria-label="WorldBuilding Home">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 44" width="38" height="26" fill="none">
+            <path d="M6 9L13 35L21 16L29 35L36 9" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" class="mark-w" />
+            <path d="M42 9V35H52C57 35 60 32 60 27.5C60 24 57.5 21.8 54.5 21C57 19.8 58.5 17.6 58.5 14.8C58.5 11.2 56 9 51.5 9H42Z" fill="currentColor" class="mark-bar" />
+            <rect x="46.5" y="13" width="6" height="5.5" rx="1.8" fill="#2b170d" />
+            <rect x="46.5" y="23.5" width="7" height="7" rx="2.2" fill="#2b170d" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">WorldBuilding</span>
+          <span class="brand-sub">Services</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services" class="btn-3d btn-3d-ghost btn-3d-sm" data-tilt="button">
+          <span class="btn-3d-face">Services</span>
+        </a>
+        <a href="#process" class="btn-3d btn-3d-ghost btn-3d-sm" data-tilt="button">
+          <span class="btn-3d-face">Process</span>
+        </a>
+        <a href="#about" class="btn-3d btn-3d-ghost btn-3d-sm" data-tilt="button">
+          <span class="btn-3d-face">Why Us</span>
+        </a>
+        <a href="#contact" class="btn-3d btn-3d-primary btn-3d-sm" data-tilt="button">
+          <span class="btn-3d-face">Start Project</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-3d btn-3d-cream btn-3d-sm theme-toggle" id="themeToggle" data-tilt="button" aria-label="Toggle between Espresso and Cream theme">
+          <span class="btn-3d-face">
+            <span class="theme-icon" id="themeIcon" aria-hidden="true">☀</span>
+            <span class="theme-label" id="themeLabel">Cream</span>
+          </span>
+        </button>
+        <button type="button" class="btn-3d btn-3d-ghost btn-3d-sm mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle menu">
+          <span class="btn-3d-face">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#services" class="btn-3d btn-3d-ghost btn-3d-block">
+        <span class="btn-3d-face">Services</span>
+      </a>
+      <a href="#process" class="btn-3d btn-3d-ghost btn-3d-block">
+        <span class="btn-3d-face">Process</span>
+      </a>
+      <a href="#about" class="btn-3d btn-3d-ghost btn-3d-block">
+        <span class="btn-3d-face">Why Us</span>
+      </a>
+      <a href="#contact" class="btn-3d btn-3d-primary btn-3d-block">
+        <span class="btn-3d-face">Start Project</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section with Interactive 3D Canvas -->
+    <section class="hero" id="hero">
+      <canvas id="sceneCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <!-- Decorative dot matrices matching poster composition -->
+      <div class="dot-grid dot-grid-tl" aria-hidden="true"></div>
+      <div class="dot-grid dot-grid-tr" aria-hidden="true"></div>
+      <div class="dot-grid dot-grid-bl" aria-hidden="true"></div>
+      <div class="dot-grid dot-grid-br" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-badge" data-tilt="subtle">
+          <span class="badge-dot"></span>
+          <span>Digital Architecture &amp; 3D Craft</span>
+        </div>
+
+        <!-- Centered 3D Interactive Brand Monogram Emblem (WB) -->
+        <div class="hero-monogram-wrap" id="heroMonogram" title="Drag background to orbit 3D scene">
+          <div class="monogram-ring monogram-ring-outer" aria-hidden="true"></div>
+          <div class="monogram-ring monogram-ring-inner" aria-hidden="true"></div>
+          <svg class="hero-monogram-svg" viewBox="0 0 180 132" fill="none" aria-label="WorldBuilding 3D Monogram">
+            <defs>
+              <linearGradient id="wbBarGrad" x1="20" y1="6" x2="160" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E6C9A8" />
+                <stop offset="50%" stop-color="#C99768" />
+                <stop offset="100%" stop-color="#9A6842" />
+              </linearGradient>
+              <linearGradient id="wbCreamGrad" x1="24" y1="30" x2="156" y2="122" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF9F1" />
+                <stop offset="60%" stop-color="#EFE0CC" />
+                <stop offset="100%" stop-color="#D8BC9B" />
+              </linearGradient>
+              <linearGradient id="wbSideGrad" x1="0" y1="0" x2="0" y2="132" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7B4F33" />
+                <stop offset="100%" stop-color="#3C2214" />
+              </linearGradient>
+              <filter id="wbShadow" x="-20%" y="-20%" width="140%" height="150%">
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#120804" flood-opacity="0.55" />
+              </filter>
+            </defs>
+            <!-- Extruded 3D back layer (WB architectural monogram) -->
+            <g transform="translate(5, 7)" opacity="0.88">
+              <path d="M16 26L34 108L58 50L82 108L100 26" stroke="#3C2214" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M112 24V108H142C156 108 164 98 164 85C164 74 157 67 148 64C155 60 160 53 160 44C160 32 152 24 139 24H112Z" fill="#3C2214" />
+            </g>
+            <!-- Front illuminated cream & bronze WB monogram -->
+            <mask id="bCutout">
+              <rect x="0" y="0" width="180" height="132" fill="white" />
+              <path d="M126 37H138C144 37 147 40 147 45.5C147 51 144 54.5 138 54.5H126V37Z" fill="black" />
+              <path d="M126 69.5H141C148 69.5 151.5 74 151.5 81.5C151.5 89 148 93.5 141 93.5H126V69.5Z" fill="black" />
+            </mask>
+            <g filter="url(#wbShadow)">
+              <path d="M16 26L34 108L58 50L82 108L100 26" stroke="url(#wbCreamGrad)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M112 24V108H142C156 108 164 98 164 85C164 74 157 67 148 64C155 60 160 53 160 44C160 32 152 24 139 24H112Z" fill="url(#wbBarGrad)" mask="url(#bCutout)" />
+              <rect x="16" y="114" width="148" height="7" rx="3.5" fill="url(#wbBarGrad)" opacity="0.72" />
+            </g>
+          </svg>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-main">WORLDBUILDING</span>
+          <span class="title-services">
+            <span class="rule-line"></span>
+            <span class="services-word">SERVICES</span>
+            <span class="rule-line"></span>
+          </span>
+        </h1>
+
+        <p class="hero-tagline">Build <span class="sep">•</span> Grow <span class="sep">•</span> Succeed</p>
+        <p class="hero-desc">
+          We engineer tactile web platforms, scalable software, mobile apps, and growth systems
+          with architectural warmth and precision depth.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#services" class="btn-3d btn-3d-cream btn-3d-lg" data-tilt="button">
+            <span class="btn-3d-face">
+              <span>Explore Services</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+          <a href="#contact" class="btn-3d btn-3d-primary btn-3d-lg" data-tilt="button">
+            <span class="btn-3d-face">
+              <span>Launch Your Idea</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+          <button type="button" class="btn-3d btn-3d-outline btn-3d-lg" id="spinToggleBtn" data-tilt="button">
+            <span class="btn-3d-face">
+              <span id="spinIcon" aria-hidden="true">⟳</span>
+              <span id="spinText">3D Orbit: On</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="hero-hint">
+          <span>Move cursor to tilt 3D buttons</span>
+          <span class="hint-sep">•</span>
+          <span>Drag background to rotate the 3D world</span>
+        </div>
+      </div>
+
+      <!-- Bottom smooth curved espresso/cream transition -->
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+          <path d="M0,58 C240,115 480,10 760,64 C1040,118 1240,42 1440,34 L1440,110 L0,110 Z" class="wave-back" />
+          <path d="M0,78 C320,12 640,112 960,54 C1180,16 1320,66 1440,62 L1440,110 L0,110 Z" class="wave-front" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Services Showcase (All 8 Services from the Reference Poster) -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">What We Build</span>
+          <h2 class="section-title">WorldBuilding Service Suite</h2>
+          <p class="section-subtitle">
+            Every capability from mobile apps to scalable enterprise software — presented as interactive 3D cards with tactile hover controls.
+          </p>
+        </div>
+
+        <!-- 3D Filter & Layout Controls -->
+        <div class="services-toolbar">
+          <div class="filter-group" role="tablist" aria-label="Filter services by category">
+            <button type="button" class="btn-3d btn-3d-filter is-active" data-filter="all" data-tilt="button" role="tab" aria-selected="true">
+              <span class="btn-3d-face">All Services (8)</span>
+            </button>
+            <button type="button" class="btn-3d btn-3d-filter" data-filter="development" data-tilt="button" role="tab" aria-selected="false">
+              <span class="btn-3d-face">Development</span>
+            </button>
+            <button type="button" class="btn-3d btn-3d-filter" data-filter="growth" data-tilt="button" role="tab" aria-selected="false">
+              <span class="btn-3d-face">Growth &amp; SCO</span>
+            </button>
+            <button type="button" class="btn-3d btn-3d-filter" data-filter="web" data-tilt="button" role="tab" aria-selected="false">
+              <span class="btn-3d-face">Static &amp; HTML</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn-3d btn-3d-outline btn-3d-sm" id="layoutToggleBtn" data-tilt="button" title="Switch between Poster Layout and Balanced Grid">
+            <span class="btn-3d-face">
+              <span aria-hidden="true">◫</span>
+              <span id="layoutToggleLabel">Poster Layout</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Services 3D Stage -->
+        <div class="services-grid is-poster" id="servicesGrid">
+          <!-- Cards are hydrated by app.js with 3D SVG art, tilt physics, and 3D hover buttons -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Elevated Metrics Ribbon -->
+    <section class="metrics-section" aria-label="Company highlights">
+      <div class="container">
+        <div class="metrics-grid">
+          <article class="metric-card" data-tilt="card">
+            <div class="metric-value" data-count="180" data-suffix="+">180+</div>
+            <div class="metric-label">Digital Worlds Built</div>
+          </article>
+          <article class="metric-card" data-tilt="card">
+            <div class="metric-value" data-count="98" data-suffix="%">98%</div>
+            <div class="metric-label">Client Retention</div>
+          </article>
+          <article class="metric-card" data-tilt="card">
+            <div class="metric-value" data-count="8" data-suffix="">8</div>
+            <div class="metric-label">Core Specializations</div>
+          </article>
+          <article class="metric-card" data-tilt="card">
+            <div class="metric-value" data-count="24" data-suffix="/7">24/7</div>
+            <div class="metric-label">Dedicated Support</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Process Section -->
+    <section class="process-section" id="process">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">How We Work</span>
+          <h2 class="section-title">From Blueprint to Launch</h2>
+          <p class="section-subtitle">
+            Click any stage button to inspect our workflow in 3D depth.
+          </p>
+        </div>
+
+        <div class="process-controls" role="tablist" aria-label="Development process stages">
+          <button type="button" class="btn-3d btn-3d-step is-active" data-step="0" data-tilt="button" role="tab" aria-selected="true">
+            <span class="btn-3d-face">01 · Discover</span>
+          </button>
+          <button type="button" class="btn-3d btn-3d-step" data-step="1" data-tilt="button" role="tab" aria-selected="false">
+            <span class="btn-3d-face">02 · Design</span>
+          </button>
+          <button type="button" class="btn-3d btn-3d-step" data-step="2" data-tilt="button" role="tab" aria-selected="false">
+            <span class="btn-3d-face">03 · Build</span>
+          </button>
+          <button type="button" class="btn-3d btn-3d-step" data-step="3" data-tilt="button" role="tab" aria-selected="false">
+            <span class="btn-3d-face">04 · Scale</span>
+          </button>
+        </div>
+
+        <div class="process-stage" data-tilt="card" id="processStage">
+          <div class="process-visual">
+            <div class="iso-cube-scene" aria-hidden="true">
+              <div class="iso-cube" id="processCube">
+                <div class="cube-face face-front">WB</div>
+                <div class="cube-face face-back">04</div>
+                <div class="cube-face face-right">02</div>
+                <div class="cube-face face-left">03</div>
+                <div class="cube-face face-top">01</div>
+                <div class="cube-face face-bottom">★</div>
+              </div>
+            </div>
+          </div>
+          <div class="process-info">
+            <span class="process-phase" id="processPhase">Phase 01 · Blueprint</span>
+            <h3 class="process-title" id="processTitle">Discovery &amp; Strategy Mapping</h3>
+            <p class="process-desc" id="processDesc">
+              We audit your goals, audience, and existing infrastructure to draft a crisp architectural roadmap before a single line of code is written.
+            </p>
+            <ul class="process-list" id="processList">
+              <li>Stakeholder workshops &amp; goal alignment</li>
+              <li>Technical feasibility &amp; stack selection</li>
+              <li>Milestone plan with transparent timelines</li>
+            </ul>
+            <a href="#contact" class="btn-3d btn-3d-primary" data-tilt="button">
+              <span class="btn-3d-face">
+                <span>Book a Discovery Call</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why WorldBuilding Section -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Why WorldBuilding</span>
+          <h2 class="section-title">Built for Warmth, Speed &amp; Longevity</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card" data-tilt="card">
+            <div class="pillar-index">01</div>
+            <h3>Tactile Craftsmanship</h3>
+            <p>Every interface is sculpted with dimensional hierarchy, smooth micro-interactions, and responsive balance across every viewport.</p>
+          </article>
+          <article class="pillar-card" data-tilt="card">
+            <div class="pillar-index">02</div>
+            <h3>Clean Architecture</h3>
+            <p>Lightweight HTML static builds and modular software systems engineered for fast load times, reliability, and effortless maintenance.</p>
+          </article>
+          <article class="pillar-card" data-tilt="card">
+            <div class="pillar-index">03</div>
+            <h3>Growth-First Mindset</h3>
+            <p>Integrated Digital Marketing, E-Commerce conversion flows, and SCO strategy turn every launch into measurable business momentum.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Start a Project Section -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-shell" data-tilt="subtle">
+          <div class="contact-copy">
+            <span class="section-eyebrow">Start a Project</span>
+            <h2 class="section-title">Let’s Build Your World</h2>
+            <p>
+              Tell us what you’re planning — whether it’s a bespoke mobile app, an e-commerce flagship, a crisp static site, or enterprise software.
+            </p>
+            <div class="contact-meta">
+              <div class="meta-item">
+                <span class="meta-k">Brand</span>
+                <span class="meta-v">WorldBuilding Services</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-k">Response Time</span>
+                <span class="meta-v">Within 1 Business Day</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-k">Email</span>
+                <span class="meta-v">hello@worldbuilding.studio</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <label class="field">
+                <span>Your Name</span>
+                <input type="text" name="name" id="clientName" placeholder="Aarav Mehta" required />
+              </label>
+              <label class="field">
+                <span>Email Address</span>
+                <input type="email" name="email" id="clientEmail" placeholder="you@company.com" required />
+              </label>
+            </div>
+
+            <div class="field">
+              <span>Select Services</span>
+              <div class="chip-grid" id="serviceChips">
+                <!-- Service chips hydrated dynamically -->
+              </div>
+            </div>
+
+            <label class="field">
+              <span>Project Brief</span>
+              <textarea name="message" id="clientMessage" rows="4" placeholder="Share your goals, preferred timeline, and ideas..." required></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-3d btn-3d-cream btn-3d-lg" data-tilt="button">
+                <span class="btn-3d-face">
+                  <span>Send Project Request</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </span>
+              </button>
+              <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">WorldBuilding</span>
+        <span class="footer-tagline">Build • Grow • Succeed</span>
+      </div>
+      <p class="footer-copy">© <span id="yearNow">2026</span> WorldBuilding Services. Crafted in warm espresso &amp; cream.</p>
+      <a href="#hero" class="btn-3d btn-3d-outline btn-3d-sm" data-tilt="button">
+        <span class="btn-3d-face">↑ Back to Top</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Interactive 3D Service Detail Modal -->
+  <div class="modal-backdrop" id="serviceModal" hidden aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="btn-3d btn-3d-outline btn-3d-sm modal-close" id="modalCloseBtn" data-tilt="button" aria-label="Close modal">
+        <span class="btn-3d-face">✕</span>
+      </button>
+      <div class="modal-body" id="modalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="scene3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
